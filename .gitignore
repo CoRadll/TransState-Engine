@@ -1,0 +1,26 @@
+# 编译产物（忽略所有可执行文件和中间文件）
+*.exe
+*.out
+*.app
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+
+# 编译临时目录
+build/
+cmake-build-*/
+Debug/
+Release/
+
+# IDE个人配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统垃圾（Mac和Windows的隐藏缓存）
+.DS_Store
+Thumbs.db
