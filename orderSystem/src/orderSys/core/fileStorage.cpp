@@ -1,0 +1,89 @@
+#include "orderSys/core/fileStorage.hpp"
+#include <fstream>
+#include <stdexcept>
+
+using namespace orderSys;
+namespace orderSys::core
+{
+	//private
+	void fileStorage::writeData(std::ofstream& out, uint32_t id, common::orderState state)
+	{
+		uint8_t rawState = static_cast<uint8_t>(state);
+		out.write(reinterpret_cast<const char*>(&id), sizeof(id));
+		out.write(reinterpret_cast<const char*>(&rawState), sizeof(rawState));
+	}
+	
+	bool fileStorage::readData(std::ifstream& in, uint32_t& id, common::orderState& state)
+	{
+		uint8_t rawState;
+		if(!in.read(reinterpret_cast<char*>(&id), sizeof(id)))
+			return false;
+		
+		if(!in.read(reinterpret_cast<char*>(&rawState),sizeof(rawState)))
+			return false;
+		
+		state = static_cast<common::orderState>(rawState);
+		return (static_cast<int>(state) >=0 && static_cast<int>(state) <= 4);
+	}
+	
+	void fileStorage::flush()
+	{
+		std::ofstream out(filePath, std::ios::binary);
+		if(!out.is_open())
+			throw std::runtime_error("flush error: "+ filePath);
+		
+		for(const auto& [id, state]: data)
+			writeData(out, id, state);
+		
+		out.close();
+	}
+	
+	void fileStorage::loadFile()
+	{
+		std::ifstream in(filePath, std::ios::binary);
+		if(!in.is_open())
+			return;
+		
+		uint32_t id;
+		common::orderState state;
+		while(readData(in, id, state))
+			data[id] = state;
+		
+		in.close();
+	}
+	//public
+	fileStorage::fileStorage(const std::string& path)
+	:filePath(path)
+	{
+		loadFile();
+	}
+	
+	common::orderState fileStorage::load(uint32_t orderID) const
+	{
+		auto itState = this->data.find(orderID);
+		if(itState == this->data.end())
+			return common::orderState::Invalid;
+		else
+			return itState->second;
+	}
+	
+	void fileStorage::save(uint32_t orderID, common::orderState state)
+	{
+		auto itState = this->data.find(orderID);
+		if(itState != this->data.end())
+		{
+			itState->second = state;
+			flush();
+		}
+	}
+	
+	bool fileStorage::create(uint32_t orderID, common::orderState state)
+	{
+		auto [it, inserted] = data.insert({orderID, state});
+		if(inserted)
+			flush();
+		return inserted;
+	}
+}
+
+
