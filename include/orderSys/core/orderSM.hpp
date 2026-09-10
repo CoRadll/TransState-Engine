@@ -37,5 +37,7 @@ namespace orderSys::core
 		bool hasOrder(uint32_t orderID) const;
 		
 		bool createOrder(uint32_t orderID);
+
+		const std::map<uint32_t, common::orderState>& getAllOrders() const;
 	};
 }

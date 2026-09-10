@@ -60,4 +60,9 @@ namespace orderSys::core
 	{
 		return this->storage->create(orderID);
 	}
+
+    const std::map<uint32_t, common::orderState> &orderSM::getAllOrders() const
+    {
+        return this->storage->getInterfaceContainer();
+    }
 }

@@ -79,10 +79,15 @@ namespace orderSys::core
 	
 	bool fileStorage::create(uint32_t orderID, common::orderState state)
 	{
-		auto [it, inserted] = data.insert({orderID, state});
+		auto [it, inserted] = this->data.insert({orderID, state});
 		if(inserted)
 			flush();
 		return inserted;
+	}
+
+	const std::map<uint32_t, common::orderState>& fileStorage::getInterfaceContainer() const
+	{
+		return data;
 	}
 }
 

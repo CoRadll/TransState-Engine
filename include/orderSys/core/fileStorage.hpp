@@ -26,5 +26,6 @@ namespace orderSys::core
 		common::orderState load(uint32_t orderID) const override;
 		void save(uint32_t orderID, common::orderState state) override;
 		bool create(uint32_t orderID, common::orderState state = common::orderState::Pending) override;
+		const std::map<uint32_t, common::orderState>& getInterfaceContainer() const override;
 	};
 }
