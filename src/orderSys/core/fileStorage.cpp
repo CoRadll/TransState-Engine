@@ -85,10 +85,18 @@ namespace orderSys::core
 		return inserted;
 	}
 
-	const std::map<uint32_t, common::orderState>& fileStorage::getInterfaceContainer() const
+	const std::map<uint32_t, common::orderState>& fileStorage::getData() const
 	{
 		return data;
 	}
+    bool fileStorage::remove(uint32_t orderID)
+    {
+        if(this->data.erase(orderID) > 0)
+		{
+			flush();
+			return true;
+		}
+		else 
+			return false;
+    }
 }
-
-

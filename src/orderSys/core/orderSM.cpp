@@ -63,6 +63,10 @@ namespace orderSys::core
 
     const std::map<uint32_t, common::orderState> &orderSM::getAllOrders() const
     {
-        return this->storage->getInterfaceContainer();
+        return this->storage->getData();
+    }
+    bool orderSM::removeOrder(uint32_t orderID)
+    {
+        return this->storage->remove(orderID);
     }
 }

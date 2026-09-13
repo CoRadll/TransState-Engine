@@ -7,12 +7,10 @@ using namespace orderSys;
 
 int main()
 {
-    std::cout << "Step 1: Creating system..." << std::endl;
     auto domain = domain::createOrderSystem();
-    
-    std::cout << "Step 2: System created. Entering loop..." << std::endl;
+
     std::cout << "=== Simple Order System ===" << std::endl;
-    std::cout << "Commands: create, pay, ship, confirm, cancel, refund, status, exit" << std::endl;
+    std::cout << "Commands: create, pay, ship, confirm, cancel, refund, status, list, remove, exit" << std::endl;
 
     std::string line;
     while (true) {
@@ -31,18 +29,23 @@ int main()
             break;
         }
 
+        common::ActionReturn result;
+
+        // list 不需要 ID，优先处理
+        if (cmd == "list") {
+            result = domain.doListAll();
+            std::cout << (result.success ? "[OK] " : "[ERR] ") << result.message << std::endl;
+            continue;
+        }
+
+        // 其他命令都需要 ID
         if (!(iss >> id)) {
             std::cout << "Error: Missing order ID" << std::endl;
             continue;
         }
 
-        std::cout << "Step 3: Processing command: " << cmd << " " << id << std::endl;
-        common::ActionReturn result;
-        
         if (cmd == "create") {
-            std::cout << "Step 4: Calling doCreate..." << std::endl;
             result = domain.doCreate(id);
-            std::cout << "Step 5: doCreate returned" << std::endl;
         } else if (cmd == "pay") {
             result = domain.doPay(id);
         } else if (cmd == "ship") {
@@ -55,6 +58,8 @@ int main()
             result = domain.doRefund(id);
         } else if (cmd == "status") {
             result = domain.doStatus(id);
+        } else if (cmd == "remove") {
+            result = domain.doRemove(id);
         } else {
             std::cout << "Unknown command: " << cmd << std::endl;
             continue;

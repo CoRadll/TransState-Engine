@@ -25,8 +25,13 @@ namespace orderSys::core
 		return inserted;
 	}
 
-    const std::map<uint32_t, common::orderState> &memoryStorage::getInterfaceContainer() const
+    const std::map<uint32_t, common::orderState> &memoryStorage::getData() const
     {
         return data;
+    }
+    bool memoryStorage::remove(uint32_t orderID)
+    {
+
+        return this->data.erase(orderID) > 0;
     }
 }

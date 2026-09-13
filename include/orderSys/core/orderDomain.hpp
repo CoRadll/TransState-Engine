@@ -26,5 +26,7 @@ namespace orderSys::core
 		common::ActionReturn doCancel(uint32_t id);
 		common::ActionReturn doRefund(uint32_t id);
 		common::ActionReturn doStatus(uint32_t id);
+		common::ActionReturn doRemove(uint32_t id);
+		common::ActionReturn doListAll();
 	};
 }

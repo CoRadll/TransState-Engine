@@ -96,4 +96,31 @@ namespace orderSys::core
 		else
 			return {true, "Order "+ std::to_string(id)+ " is "+ stateName+ "."};
 	}
+    common::ActionReturn OrderDomain::doRemove(uint32_t id)
+    {
+        if(sm.hasOrder(id))
+		{
+			if(sm.removeOrder(id))
+				return {true, "Order "+ std::to_string(id)+ " is removed."};
+			else
+				return {false, "Failed to remove order "+ std::to_string(id)+ "."};
+		}
+		else
+			return {false, "Order "+ std::to_string(id)+ " not found."};
+    }
+    common::ActionReturn OrderDomain::doListAll()
+    {
+        const auto& allOrders = sm.getAllOrders();
+		if(allOrders.empty())
+			return {true, "No orders."};
+		else
+		{
+			std::string message;
+			for (const auto& [id, state] : allOrders)
+			{
+				message = message + std::to_string(id) + " " + stateToString(state) + "\n";
+			}
+			return{true, message+ "Total "+ std::to_string(allOrders.size())+ " orders."};
+		}
+    }
 }
