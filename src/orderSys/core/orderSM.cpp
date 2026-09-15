@@ -1,4 +1,6 @@
 #include "orderSys/core/orderSM.hpp"
+#include "orderSys/common/logger.hpp"
+#include "orderSys/common/toString.hpp"
 
 using namespace orderSys;
 namespace orderSys::core
@@ -25,17 +27,28 @@ namespace orderSys::core
 	
 	bool orderSM::processorAction(uint32_t orderID, common::orderEvent event)
 	{	
-		if (!storage) return false; // 或 return common::orderState::Invalid;
+		if (!storage)
+		{
+			common::logger::system("storage not found.");
+			return false;
+		}
 		common::orderState state = getState(orderID);
 		if(state == common::orderState::Invalid)
+		{
+			common::logger::error(orderID, "not found.");
 			return false;
-		
+		}
+			
 		size_t row = static_cast<size_t>(state);
 		size_t col = static_cast<size_t>(event);
 		common::orderState nextState = matrixRef[row][col];
 		
 		if(nextState == common::orderState::Invalid)
+		{
+			common::logger::error(orderID, "invalid transition: " + common::stateToString(state) + " + " + common::eventToString(event));
 			return false;
+		}
+			
 		else
 		{
 			auto itEvent = eventActions.find(event);
@@ -47,6 +60,7 @@ namespace orderSys::core
 				itState->second();
 			
 			storage->save(orderID, nextState);
+			common::logger::info(orderID, "from " + common::stateToString(state) + " to " + common::stateToString(nextState));
 			return true;
 		}
 	}
@@ -58,7 +72,12 @@ namespace orderSys::core
 	
 	bool orderSM::createOrder(uint32_t orderID)
 	{
-		return this->storage->create(orderID);
+		bool result = this->storage->create(orderID);
+		if(result)
+			common::logger::info(orderID, "created.");
+		else
+			common::logger::error(orderID, "failed to create.");
+		return result;
 	}
 
     const std::map<uint32_t, common::orderState> &orderSM::getAllOrders() const
@@ -67,6 +86,11 @@ namespace orderSys::core
     }
     bool orderSM::removeOrder(uint32_t orderID)
     {
-        return this->storage->remove(orderID);
+		bool result = this->storage->remove(orderID);
+		if(result)
+			common::logger::info(orderID, "removed.");
+		else
+			common::logger::error(orderID, "failed to remove.");
+        return result;
     }
 }

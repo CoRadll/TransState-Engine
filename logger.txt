@@ -1,0 +1,57 @@
+[2026-09-15 21:33:55] [SYSTEM] System starting...
+[2026-09-15 21:33:55] [SYSTEM] Storage backend: memory
+[2026-09-15 21:34:37] [SYSTEM] System starting...
+[2026-09-15 21:34:37] [SYSTEM] Storage backend: memory
+[2026-09-15 21:34:37] [SYSTEM] System initialized.
+[2026-09-15 21:35:58] [SYSTEM] 
+System starting...
+[2026-09-15 21:35:58] [SYSTEM] Storage backend: memory
+[2026-09-15 21:35:58] [SYSTEM] System initialized.
+[2026-09-15 23:09:17] [SYSTEM] System starting...
+[2026-09-15 23:09:17] [SYSTEM] Storage backend: memory
+[2026-09-15 23:09:17] [SYSTEM] System initialized.
+[2026-09-15 23:10:07] [ERROR] Order 9999 not found.
+[2026-09-15 23:10:37] [ERROR] Order 1001 not found.
+[2026-09-15 23:11:05] [SYSTEM] System shutting down.
+
+
+[2026-09-15 23:11:35] [SYSTEM] System starting...
+[2026-09-15 23:11:35] [SYSTEM] Storage backend: memory
+[2026-09-15 23:11:35] [SYSTEM] System initialized.
+[2026-09-15 23:11:49] [ERROR] Order 1001 invalid transition: Pending + Confirm
+[2026-09-15 23:11:59] [ERROR] Order 1001 not found.
+[2026-09-15 23:12:02] [ERROR] Order 1001 not found.
+[2026-09-15 23:12:07] [ERROR] Order 1001 not found.
+[2026-09-15 23:12:15] [ERROR] Order 1001 not found.
+[2026-09-15 23:12:21] [SYSTEM] System shutting down.
+
+
+[2026-09-15 23:12:58] [SYSTEM] System starting...
+[2026-09-15 23:12:58] [SYSTEM] Storage backend: memory
+[2026-09-15 23:12:58] [SYSTEM] System initialized.
+[2026-09-15 23:13:01] [ERROR] Order 1005 not found.
+[2026-09-15 23:13:04] [SYSTEM] System shutting down.
+
+
+[2026-09-15 23:21:29] [SYSTEM] System starting...
+[2026-09-15 23:21:29] [SYSTEM] Storage backend: memory
+[2026-09-15 23:21:29] [SYSTEM] System initialized.
+[2026-09-15 23:21:36] [INFO] Order 1001 created.
+[2026-09-15 23:21:40] [ERROR] Order 1001 invalid transition: Pending + Ship
+[2026-09-15 23:21:47] [INFO] Order 1001 from Pending to Paid
+[2026-09-15 23:21:58] [INFO] Order 1001 removed.
+[2026-09-15 23:22:03] [ERROR] Order 1001 not found.
+[2026-09-15 23:22:10] [SYSTEM] System shutting down.
+
+
+[2026-09-15 23:22:19] [SYSTEM] System starting...
+[2026-09-15 23:22:19] [SYSTEM] Storage backend: memory
+[2026-09-15 23:22:19] [SYSTEM] System initialized.
+[2026-09-15 23:22:31] [INFO] Order 1001 created.
+[2026-09-15 23:22:34] [INFO] Order 1001 from Pending to Paid
+[2026-09-15 23:22:43] [INFO] Order 1001 from Paid to Cancelled
+[2026-09-15 23:22:53] [ERROR] Order 1001 invalid transition: Cancelled + Ship
+[2026-09-15 23:23:05] [INFO] Order 1001 removed.
+[2026-09-15 23:23:10] [SYSTEM] System shutting down.
+
+

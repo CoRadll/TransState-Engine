@@ -1,5 +1,5 @@
 #include "orderSys/core/orderDomain.hpp"
-
+#include "orderSys/common/toString.hpp"
 #include <string>
 
 using namespace orderSys;
@@ -8,11 +8,16 @@ namespace orderSys::core
 	//private
 	common::ActionReturn OrderDomain::transition(uint32_t id, common::orderEvent event, const std::string& actionName)
 	{
+		common::orderState state = sm.getState(id);
+		if (state == common::orderState::Invalid)
+			return {false, "Order " + std::to_string(id) + " not found."};
+
 		bool result = sm.processorAction(id, event);
-		if(result)
-			return {true, "Order " + std::to_string(id) + " " + actionName+ " successfully."};
-		else
-			return {false, "Order " + std::to_string(id) + " " + actionName+ " failed."};
+		if (result)
+			return {true, "Order " + std::to_string(id) + " " + actionName + " successfully."};
+
+		return {false, "Order " + std::to_string(id) + " cannot " + actionName
+					+ " (current state: " + common::stateToString(state) + ")."};
 	}
 	//public
 	OrderDomain::OrderDomain(core::orderSM& sm)
@@ -20,41 +25,13 @@ namespace orderSys::core
 	{
 
 	}
-
-	std::string OrderDomain::stateToString(common::orderState state)
-	{
-		std::string stateString;
-		switch (state) 
-		{
-		case common::orderState::Pending:
-			stateString = "Pending";
-			break;
-		case common::orderState::Paid:
-			stateString = "Paid";
-			break;
-		case common::orderState::Shipped:
-			stateString = "Shipped";
-			break;
-		case common::orderState::Completed:
-			stateString = "Completed";
-			break;
-		case common::orderState::Cancelled:
-			stateString = "Cancelled";
-			break;
-		case common::orderState::Invalid:
-			stateString = "Invalid";
-			break;
-		default:
-			stateString = "Unknown";
-			break;
-		}
-		return stateString;
-	}
 	
 	common::ActionReturn OrderDomain::doCreate(uint32_t id)
 	{
 		if(sm.hasOrder(id))
+		{
 			return {false, "Order " + std::to_string(id) + " already exists."};
+		}
 		else
 		{
 			sm.createOrder(id);
@@ -90,7 +67,7 @@ namespace orderSys::core
 	common::ActionReturn OrderDomain::doStatus(uint32_t id)
 	{
 		common::orderState state = sm.getState(id);
-		std::string stateName = stateToString(state);
+		std::string stateName = common::stateToString(state);
 		if(state == common::orderState::Invalid)
 			return {false, "Order "+ std::to_string(id)+ " not found."};
 		else
@@ -118,7 +95,7 @@ namespace orderSys::core
 			std::string message;
 			for (const auto& [id, state] : allOrders)
 			{
-				message = message + std::to_string(id) + " " + stateToString(state) + "\n";
+				message = message + std::to_string(id) + " " + common::stateToString(state) + "\n";
 			}
 			return{true, message+ "Total "+ std::to_string(allOrders.size())+ " orders."};
 		}

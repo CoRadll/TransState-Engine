@@ -2,7 +2,6 @@
 
 #include "orderSys/core/orderSM.hpp"
 #include "orderSys/common/actionReturn.hpp"
-
 #include <memory>
 #include <string>
 
@@ -17,7 +16,7 @@ namespace orderSys::core
 		
 	public:
 		explicit OrderDomain(core::orderSM& sm);
-		static std::string stateToString(common::orderState state);
+		//static std::string stateToString(common::orderState state);
 		
 		common::ActionReturn doCreate(uint32_t id);
 		common::ActionReturn doPay(uint32_t id);

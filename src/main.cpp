@@ -2,6 +2,7 @@
 #include <string>
 #include <sstream>
 #include "orderSys/domain/init.hpp"
+#include "orderSys/common/logger.hpp"
 
 using namespace orderSys;
 
@@ -26,6 +27,7 @@ int main()
 
         if (cmd == "exit" || cmd == "quit") {
             std::cout << "Bye." << std::endl;
+            common::logger::system("System shutting down.\n\n");
             break;
         }
 

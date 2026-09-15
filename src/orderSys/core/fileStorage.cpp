@@ -1,4 +1,5 @@
 #include "orderSys/core/fileStorage.hpp"
+#include "orderSys/common/logger.hpp"
 #include <fstream>
 #include <stdexcept>
 
@@ -42,7 +43,11 @@ namespace orderSys::core
 	{
 		std::ifstream in(filePath, std::ios::binary);
 		if(!in.is_open())
+		{
+			common::logger::system("No data file found, starting fresh.");
 			return;
+		}
+			
 		
 		uint32_t id;
 		common::orderState state;
@@ -50,6 +55,7 @@ namespace orderSys::core
 			data[id] = state;
 		
 		in.close();
+		common::logger::system("Loaded " + std::to_string(data.size()) + " orders from " + filePath + ".");
 	}
 	//public
 	fileStorage::fileStorage(const std::string& path)
