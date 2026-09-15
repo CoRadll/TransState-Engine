@@ -73,7 +73,6 @@ core::OrderDomain createOrderSystem()
     }
     
     common::logger::init(logFile, logLevel);
-    common::logger::system("System starting...");
     
     // ---------- 存储配置 ----------
     std::string storageType = "file";
