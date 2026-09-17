@@ -9,7 +9,7 @@
 using namespace orderSys;
 namespace orderSys::core
 {
-	class fileStorage : public contracts::IStorage
+	class FileStorage : public contracts::IStorage
 	{
 	private:
 		std::map<uint32_t, common::orderState> data;
@@ -21,7 +21,7 @@ namespace orderSys::core
 		void loadFile();
 		
 	public:
-		explicit fileStorage(const std::string& path);
+		explicit FileStorage(const std::string& path);
 		
 		common::orderState load(uint32_t orderID) const override;
 		void save(uint32_t orderID, common::orderState state) override;

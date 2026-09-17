@@ -20,7 +20,7 @@ namespace orderSys::core
 					+ " (current state: " + common::stateToString(state) + ")."};
 	}
 	//public
-	OrderDomain::OrderDomain(core::orderSM& sm)
+	OrderDomain::OrderDomain(core::OrderSM& sm)
 	:sm(sm)
 	{
 

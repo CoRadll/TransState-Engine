@@ -55,3 +55,12 @@ System starting...
 [2026-09-15 23:23:10] [SYSTEM] System shutting down.
 
 
+[2026-09-18 01:54:14] [SYSTEM] Storage backend: memory
+[2026-09-18 01:54:14] [SYSTEM] System initialized.
+[2026-09-18 01:54:21] [INFO] Order 1005 created.
+[2026-09-18 01:54:30] [INFO] Order 1005 from Pending to Paid
+[2026-09-18 01:54:46] [ERROR] Order 1005 invalid transition: Paid + Confirm
+[2026-09-18 01:54:57] [INFO] Order 1005 removed.
+[2026-09-18 01:55:10] [SYSTEM] System shutting down.
+
+

@@ -1,5 +1,12 @@
 #pragma once
-
+// ============================================================
+// 存储抽象接口（IStorage）
+//
+// 本接口定义所有存储实现必须提供的能力
+// 对外提供的基础操作有：
+// load / save / create / remove / getData
+// 所有存储实现必须要有这些操作
+// ============================================================
 #include <cstdint>
 #include "orderSys/common/orderState.hpp"
 #include <map>

@@ -90,14 +90,14 @@ core::OrderDomain createOrderSystem()
     // ---------- 创建存储对象 ----------
     std::shared_ptr<contracts::IStorage> storage;
     if (storageType == "memory") {
-        storage = std::make_shared<core::memoryStorage>();
+        storage = std::make_shared<core::MemoryStorage>();
         common::logger::system("Storage backend: memory");
     } else {
-        storage = std::make_shared<core::fileStorage>(dataFile);
+        storage = std::make_shared<core::FileStorage>(dataFile);
         common::logger::system("Storage backend: file (" + dataFile + ")");
     }
     
-    static core::orderSM sm(storage);
+    static core::OrderSM sm(storage);
     common::logger::system("System initialized.");
     return core::OrderDomain(sm);
 }

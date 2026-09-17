@@ -5,27 +5,27 @@
 using namespace orderSys;
 namespace orderSys::core
 {
-	orderSM::orderSM(std::shared_ptr<contracts::IStorage> storage)
+	OrderSM::OrderSM(std::shared_ptr<contracts::IStorage> storage)
 	{
 		this->storage = storage;
 	}
 	
-	void orderSM::setAction(std::map<common::orderState, std::function<void()>> actions)
+	void OrderSM::setAction(std::map<common::orderState, std::function<void()>> actions)
 	{
 		this->stateActions = actions;
 	}
 	
-	void orderSM::setAction(std::map<common::orderEvent, std::function<void()>> actions)
+	void OrderSM::setAction(std::map<common::orderEvent, std::function<void()>> actions)
 	{
 		this->eventActions = actions;
 	}
 	
-	common::orderState orderSM::getState(uint32_t orderID) const
+	common::orderState OrderSM::getState(uint32_t orderID) const
 	{
 		return storage->load(orderID);
 	}
 	
-	bool orderSM::processorAction(uint32_t orderID, common::orderEvent event)
+	bool OrderSM::processorAction(uint32_t orderID, common::orderEvent event)
 	{	
 		if (!storage)
 		{
@@ -65,12 +65,12 @@ namespace orderSys::core
 		}
 	}
 	
-	bool orderSM::hasOrder(uint32_t orderID) const
+	bool OrderSM::hasOrder(uint32_t orderID) const
 	{
 		return this->storage->load(orderID) != common::orderState::Invalid;
 	}
 	
-	bool orderSM::createOrder(uint32_t orderID)
+	bool OrderSM::createOrder(uint32_t orderID)
 	{
 		bool result = this->storage->create(orderID);
 		if(result)
@@ -80,11 +80,11 @@ namespace orderSys::core
 		return result;
 	}
 
-    const std::map<uint32_t, common::orderState> &orderSM::getAllOrders() const
+    const std::map<uint32_t, common::orderState> &OrderSM::getAllOrders() const
     {
         return this->storage->getData();
     }
-    bool orderSM::removeOrder(uint32_t orderID)
+    bool OrderSM::removeOrder(uint32_t orderID)
     {
 		bool result = this->storage->remove(orderID);
 		if(result)

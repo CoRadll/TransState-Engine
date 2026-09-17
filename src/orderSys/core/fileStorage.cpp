@@ -7,14 +7,14 @@ using namespace orderSys;
 namespace orderSys::core
 {
 	//private
-	void fileStorage::writeData(std::ofstream& out, uint32_t id, common::orderState state)
+	void FileStorage::writeData(std::ofstream& out, uint32_t id, common::orderState state)
 	{
 		uint8_t rawState = static_cast<uint8_t>(state);
 		out.write(reinterpret_cast<const char*>(&id), sizeof(id));
 		out.write(reinterpret_cast<const char*>(&rawState), sizeof(rawState));
 	}
 	
-	bool fileStorage::readData(std::ifstream& in, uint32_t& id, common::orderState& state)
+	bool FileStorage::readData(std::ifstream& in, uint32_t& id, common::orderState& state)
 	{
 		uint8_t rawState;
 		if(!in.read(reinterpret_cast<char*>(&id), sizeof(id)))
@@ -27,7 +27,7 @@ namespace orderSys::core
 		return (static_cast<int>(state) >=0 && static_cast<int>(state) <= 4);
 	}
 	
-	void fileStorage::flush()
+	void FileStorage::flush()
 	{
 		std::ofstream out(filePath, std::ios::binary);
 		if(!out.is_open())
@@ -39,7 +39,7 @@ namespace orderSys::core
 		out.close();
 	}
 	
-	void fileStorage::loadFile()
+	void FileStorage::loadFile()
 	{
 		std::ifstream in(filePath, std::ios::binary);
 		if(!in.is_open())
@@ -58,13 +58,13 @@ namespace orderSys::core
 		common::logger::system("Loaded " + std::to_string(data.size()) + " orders from " + filePath + ".");
 	}
 	//public
-	fileStorage::fileStorage(const std::string& path)
+	FileStorage::FileStorage(const std::string& path)
 	:filePath(path)
 	{
 		loadFile();
 	}
 	
-	common::orderState fileStorage::load(uint32_t orderID) const
+	common::orderState FileStorage::load(uint32_t orderID) const
 	{
 		auto itState = this->data.find(orderID);
 		if(itState == this->data.end())
@@ -73,7 +73,7 @@ namespace orderSys::core
 			return itState->second;
 	}
 	
-	void fileStorage::save(uint32_t orderID, common::orderState state)
+	void FileStorage::save(uint32_t orderID, common::orderState state)
 	{
 		auto itState = this->data.find(orderID);
 		if(itState != this->data.end())
@@ -83,7 +83,7 @@ namespace orderSys::core
 		}
 	}
 	
-	bool fileStorage::create(uint32_t orderID, common::orderState state)
+	bool FileStorage::create(uint32_t orderID, common::orderState state)
 	{
 		auto [it, inserted] = this->data.insert({orderID, state});
 		if(inserted)
@@ -91,11 +91,11 @@ namespace orderSys::core
 		return inserted;
 	}
 
-	const std::map<uint32_t, common::orderState>& fileStorage::getData() const
+	const std::map<uint32_t, common::orderState>& FileStorage::getData() const
 	{
 		return data;
 	}
-    bool fileStorage::remove(uint32_t orderID)
+    bool FileStorage::remove(uint32_t orderID)
     {
         if(this->data.erase(orderID) > 0)
 		{

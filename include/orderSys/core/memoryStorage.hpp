@@ -7,7 +7,7 @@
 using namespace orderSys;
 namespace orderSys::core
 {
-	class memoryStorage : public contracts::IStorage
+	class MemoryStorage : public contracts::IStorage
 	{
 	private:
 		std::map<uint32_t, common::orderState> data;
