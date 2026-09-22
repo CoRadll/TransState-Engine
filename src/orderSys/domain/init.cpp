@@ -2,6 +2,7 @@
 #include "orderSys/core/fileStorage.hpp"
 #include "orderSys/core/memoryStorage.hpp"
 #include "orderSys/common/logger.hpp"
+#include "orderSys/domain/exampleActions.hpp"
 
 #include <fstream>
 #include <string>
@@ -98,6 +99,7 @@ core::OrderDomain createOrderSystem()
     }
     
     static core::OrderSM sm(storage);
+    sm.setAction(getExampleEventActions());
     common::logger::system("System initialized.");
     return core::OrderDomain(sm);
 }
