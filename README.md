@@ -6,7 +6,7 @@
 
 一个 C++17 实现的表驱动业务状态机引擎。
 
-状态转移规则集中在 `orderMatrix.hpp` 的二维数组中，行是状态、列是事件、值是目标状态。引擎本身只做三件事：查表、执行注入的动作、持久化。新增状态或事件只需要改矩阵，引擎代码不动。
+状态转移规则集中在 `orderMatrix.hpp` 的二维数组中，行是状态、列是事件、值是目标状态。引擎本身查表、执行注入的动作和持久化。新增状态或事件只需要改矩阵。
 
 存储通过 `IStorage` 接口抽象，目前有内存和文件两种实现，切换只需改 `configs/system.conf`。
 
@@ -42,7 +42,7 @@ order_system.exe
 auto domain = orderSys::domain::createOrderSystem();
 ```
 
-它返回一个 `core::OrderDomain` 对象，之后所有操作都通过它，方法都在 `core/orderDomain.hpp`：
+它返回 `core::OrderDomain` 对象，之后所有操作都通过它，方法在 `core/orderDomain.hpp`中：
 
 ```cpp
 auto r = domain.doPay(1001);
@@ -51,7 +51,7 @@ if (r.success) {
 }
 ```
 
-返回值是 `common/actionReturn.hpp` 里的 `ActionReturn`，只有两个字段：
+返回值是 `common/actionReturn.hpp` 里的 `ActionReturn`：
 
 ```cpp
 struct ActionReturn {
@@ -60,7 +60,7 @@ struct ActionReturn {
 };
 ```
 
-**整个引擎不依赖任何 UI 框架**，只用标准库。要接到 Qt、命令行、Web 后端，都只需要认识上面这三个头文件。
+**整个引擎不依赖任何 UI 框架**，只用标准库。
 
 ### 后续处理
 
@@ -116,5 +116,5 @@ Pending --Pay--> Paid --Ship--> Shipped --Confirm--> Completed
 
 ## 一点说明
 
-这是个引擎，不是订单系统。内核部分（`OrderSM`）不关心“订单”是什么，只关心“当前状态 + 事件 → 目标状态”这件事。把它换成工单、审批流、游戏角色状态机，只要换掉矩阵和业务层的翻译，引擎本身不用改。
+这是个引擎，不是订单系统。内核部分（`OrderSM`）不关心“订单”是什么，只关心“当前状态 + 事件 → 目标状态”。可以换成工单、审批流、游戏角色状态机，只要替换矩阵和业务层的翻译，不需要改动引擎本身。
 ```
